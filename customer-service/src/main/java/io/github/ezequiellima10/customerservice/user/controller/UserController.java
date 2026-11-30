@@ -60,6 +60,16 @@ public class UserController {
         return ResponseEntity.ok(userService.findAll(page));
     }
 
+    @Operation(summary = "Actualiza un usuario")
+    @ApiResponse(responseCode = "200", description = "Usuario actualizado")
+    @ApiResponse(responseCode = "400", description = "Datos inválidos")
+    @ApiResponse(responseCode = "404", description = "No existe un usuario con ese id")
+    @ApiResponse(responseCode = "409", description = "Ya existe un usuario con ese email o nombre de usuario")
+    @PutMapping(path = "/api/users/{id}")
+    public ResponseEntity<UserResponseDTO> updateUser(@PathVariable Long id, @Valid @RequestBody UserRequestDTO request) {
+        return ResponseEntity.ok(userService.update(id, request));
+    }
+
     @Operation(summary = "Busca las cuentas de un usuario")
     @ApiResponse(responseCode = "200", description = "Cuentas del usuario (puede venir vacía)")
     @ApiResponse(responseCode = "404", description = "No existe un usuario con ese id")

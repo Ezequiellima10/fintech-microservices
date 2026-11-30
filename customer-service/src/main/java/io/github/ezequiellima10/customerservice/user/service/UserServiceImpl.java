@@ -46,6 +46,26 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    @Transactional
+    public UserResponseDTO update(Long id, UserRequestDTO dto) {
+
+        User user = this.findById(id);
+
+        if (!dto.email().equals(user.getEmail()) && userRepository.existsByEmail(dto.email())) {
+            throw new UserAlreadyExistsException("Ya existe un usuario con el email " + dto.email());
+        }
+
+        if (!dto.username().equals(user.getUsername()) && userRepository.existsByUsername(dto.username())) {
+            throw new UserAlreadyExistsException("Ya existe un usuario con el nombre de usuario " + dto.username());
+        }
+
+        user.setEmail(dto.email());
+        user.setUsername(dto.username());
+
+        return userMapper.entityToResponseDTO(user);
+    }
+
+    @Override
     public ResponsePageDTO<UserResponseDTO> findAll(Pageable page) {
         Page<User> userPage = userRepository.findAll(page);
         Page<UserResponseDTO> dtos = userPage.map(userMapper::entityToResponseDTO);

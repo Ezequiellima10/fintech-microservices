@@ -14,6 +14,8 @@ public interface UserService {
 
     UserResponseDTO create(UserRequestDTO dto);
 
+    UserResponseDTO update(Long id, UserRequestDTO dto);
+
     ResponsePageDTO<UserResponseDTO> findAll(Pageable page);
 
     UserResponseDTO findByIdDto(Long id);
