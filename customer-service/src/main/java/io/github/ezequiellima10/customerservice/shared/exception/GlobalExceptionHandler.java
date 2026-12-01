@@ -5,6 +5,7 @@ import io.github.ezequiellima10.customerservice.shared.dto.ExceptionResponseFiel
 import io.github.ezequiellima10.customerservice.user.exception.AccountServiceUnavailableException;
 import io.github.ezequiellima10.customerservice.user.exception.UserAlreadyExistsException;
 import io.github.ezequiellima10.customerservice.user.exception.UserNotFoundException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -39,5 +40,11 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ExceptionResponseDTO> handleAccountServiceUnavailable(AccountServiceUnavailableException a){
         ExceptionResponseDTO exceptionResponseDto = new ExceptionResponseDTO(HttpStatus.SERVICE_UNAVAILABLE.value() , LocalDateTime.now(), a.getMessage());
         return  ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(exceptionResponseDto);
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ExceptionResponseDTO> handleDataIntegrityViolation(DataIntegrityViolationException d){
+        ExceptionResponseDTO exceptionResponseDto = new ExceptionResponseDTO(HttpStatus.CONFLICT.value() , LocalDateTime.now(), "Ya existe un usuario con ese email o nombre de usuario");
+        return  ResponseEntity.status(HttpStatus.CONFLICT).body(exceptionResponseDto);
     }
 }

@@ -5,6 +5,7 @@ import io.github.ezequiellima10.productservice.shared.dto.ExceptionResponseDTO;
 import io.github.ezequiellima10.productservice.shared.dto.ExceptionResponseFieldsDTO;
 import io.github.ezequiellima10.productservice.transaction.exception.SameAccountTransferException;
 import io.github.ezequiellima10.productservice.transaction.exception.TransactionNotFoundException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -68,6 +69,12 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ExceptionResponseDTO> handleTransactionNotFound(TransactionNotFoundException t){
         ExceptionResponseDTO exceptionResponseDto = new ExceptionResponseDTO(HttpStatus.NOT_FOUND.value() , LocalDateTime.now(), t.getMessage());
         return  ResponseEntity.status(HttpStatus.NOT_FOUND).body(exceptionResponseDto);
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ExceptionResponseDTO> handleDataIntegrityViolation(DataIntegrityViolationException d){
+        ExceptionResponseDTO exceptionResponseDto = new ExceptionResponseDTO(HttpStatus.CONFLICT.value() , LocalDateTime.now(), "Ya existe una cuenta con ese alias");
+        return  ResponseEntity.status(HttpStatus.CONFLICT).body(exceptionResponseDto);
     }
 }
 

@@ -133,7 +133,7 @@ Content-Type: application/json
 
 ```json
 201 Created
-{ "id": 1, "balance": 0, "holderId": 1, "alias": "messi.ahorro", "accountType": "SAVINGS", "createdAt": "2026-11-30T17:43:10", "overdraftLimit": 0 }
+{ "id": 1, "balance": 0, "holderId": 1, "alias": "messi.ahorro", "accountType": "SAVINGS", "createdAt": "2026-11-30T17:43:10", "overdraftLimit": 0, "active": true }
 ```
 
 **3. Consultar las cuentas del usuario desde customer-service**
@@ -144,7 +144,7 @@ GET http://localhost:8081/api/users/1/accounts
 
 ```json
 200 OK
-[ { "id": 1, "balance": 0.00, "holderId": 1, "alias": "messi.ahorro", "accountType": "SAVINGS", "createdAt": "2026-11-30T17:43:10", "overdraftLimit": 0 } ]
+[ { "id": 1, "balance": 0.00, "holderId": 1, "alias": "messi.ahorro", "accountType": "SAVINGS", "createdAt": "2026-11-30T17:43:10", "overdraftLimit": 0, "active": true } ]
 ```
 
 customer-service primero verifica que el usuario exista (si no, **404** sin llamar a product-service) y después pide las cuentas por Feign, resolviendo `product-service` en Eureka. Si product-service no responde:

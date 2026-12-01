@@ -15,7 +15,8 @@ public record AccountDTO(
         String alias,
         String accountType,
         LocalDateTime createdAt,
-        BigDecimal overdraftLimit
+        BigDecimal overdraftLimit,
+        boolean active
 ) {
 
 }

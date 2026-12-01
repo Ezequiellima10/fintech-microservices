@@ -15,6 +15,7 @@ public record AccountResponseDTO(
         String alias,
         AccountType accountType,
         LocalDateTime createdAt,
-        BigDecimal overdraftLimit
+        BigDecimal overdraftLimit,
+        boolean active
 ) {
 }

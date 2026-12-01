@@ -21,6 +21,7 @@ public class AccountMapper {
                                             .overdraftLimit(overdraftLimit)
                                             .holderId(account.getHolderId())
                                             .createdAt(account.getCreatedAt())
+                                            .active(account.isActive())
                                             .build();
     }
 
