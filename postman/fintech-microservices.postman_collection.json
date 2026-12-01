@@ -1,0 +1,1354 @@
+{
+  "info": {
+    "_postman_id": "d5cbef2a-70c5-4eed-b6b1-6f97b7471137",
+    "name": "Fintech Microservices",
+    "description": "Coleccion de customer-service (8081) y product-service (8082).\n\nEsta pensada para correrse en orden con el Runner, con los dos servicios recien levantados (H2 en memoria: los ids 1, 2 y 3 dependen del orden). La carpeta 7 es manual.\n\nCada request valida el codigo HTTP que figura entre parentesis en su nombre.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. customer-service - Usuarios",
+      "item": [
+        {
+          "name": "Crear usuario (201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{customerUrl}}/api/users",
+              "host": [
+                "{{customerUrl}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"Messi\",\n  \"email\": \"messi@gmail.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear segundo usuario (201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{customerUrl}}/api/users",
+              "host": [
+                "{{customerUrl}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"Dibu\",\n  \"email\": \"dibu@gmail.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener usuarios (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{customerUrl}}/api/users?page=0&size=3",
+              "host": [
+                "{{customerUrl}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "3"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener usuario por id (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{customerUrl}}/api/users/1",
+              "host": [
+                "{{customerUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar usuario (200)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{customerUrl}}/api/users/1",
+              "host": [
+                "{{customerUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"Messi10\",\n  \"email\": \"messi10@gmail.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Casos de error",
+          "item": [
+            {
+              "name": "Crear usuario invalido (400)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{customerUrl}}/api/users",
+                  "host": [
+                    "{{customerUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"\",\n  \"email\": \"usuario\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Crear usuario repetido (409)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{customerUrl}}/api/users",
+                  "host": [
+                    "{{customerUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"Dibu\",\n  \"email\": \"dibu@gmail.com\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener usuario inexistente (404)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{customerUrl}}/api/users/99",
+                  "host": [
+                    "{{customerUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    "99"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Actualizar usuario invalido (400)",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{customerUrl}}/api/users/1",
+                  "host": [
+                    "{{customerUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    "1"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"\",\n  \"email\": \"usuario\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Actualizar usuario inexistente (404)",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{customerUrl}}/api/users/99",
+                  "host": [
+                    "{{customerUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    "99"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"Nadie\",\n  \"email\": \"nadie@gmail.com\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Actualizar usuario con email de otro (409)",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{customerUrl}}/api/users/1",
+                  "host": [
+                    "{{customerUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "users",
+                    "1"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"Messi10\",\n  \"email\": \"dibu@gmail.com\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. product-service - Cuentas",
+      "item": [
+        {
+          "name": "Crear cuenta ahorro (201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{productUrl}}/api/accounts",
+              "host": [
+                "{{productUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"holderId\": 1,\n  \"alias\": \"messi.ahorro\",\n  \"accountType\": \"SAVINGS\",\n  \"overdraftLimit\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear cuenta corriente (201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{productUrl}}/api/accounts",
+              "host": [
+                "{{productUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"holderId\": 1,\n  \"alias\": \"messi.corriente\",\n  \"accountType\": \"CHECKING\",\n  \"overdraftLimit\": 10000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear cuenta con titular inexistente (201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{productUrl}}/api/accounts",
+              "host": [
+                "{{productUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"holderId\": 99,\n  \"alias\": \"titular.inexistente\",\n  \"accountType\": \"SAVINGS\",\n  \"overdraftLimit\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "product-service no valida el titular (decision #13): llamar a customer-service armaria un ciclo."
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener cuentas (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{productUrl}}/api/accounts?page=0&size=10",
+              "host": [
+                "{{productUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener cuenta por id (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{productUrl}}/api/accounts/1",
+              "host": [
+                "{{productUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener cuentas por titular (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{productUrl}}/api/accounts/holder/1",
+              "host": [
+                "{{productUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "holder",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"Endpoint que consume customer-service via Feign.\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener cuentas de titular sin cuentas (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{productUrl}}/api/accounts/holder/2",
+              "host": [
+                "{{productUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "holder",
+                "2"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"Lista vacia: 200, no 404.\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar cuenta (200)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{productUrl}}/api/accounts/1",
+              "host": [
+                "{{productUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alias\": \"messi.caja.ahorro\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Casos de error",
+          "item": [
+            {
+              "name": "Crear cuenta invalida (400)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{productUrl}}/api/accounts",
+                  "host": [
+                    "{{productUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "accounts"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"holderId\": 1,\n  \"alias\": \"123\",\n  \"accountType\": \"CHECKING\",\n  \"overdraftLimit\": 1000\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Crear cuenta alias repetido (409)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{productUrl}}/api/accounts",
+                  "host": [
+                    "{{productUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "accounts"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"holderId\": 2,\n  \"alias\": \"messi.corriente\",\n  \"accountType\": \"CHECKING\",\n  \"overdraftLimit\": 1000\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener cuenta inexistente (404)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{productUrl}}/api/accounts/99",
+                  "host": [
+                    "{{productUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "accounts",
+                    "99"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Actualizar cuenta invalida (400)",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{productUrl}}/api/accounts/1",
+                  "host": [
+                    "{{productUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "accounts",
+                    "1"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"alias\": \"122\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Actualizar alias repetido (409)",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{productUrl}}/api/accounts/1",
+                  "host": [
+                    "{{productUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "accounts",
+                    "1"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"alias\": \"messi.corriente\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Actualizar cuenta inexistente (404)",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{productUrl}}/api/accounts/99",
+                  "host": [
+                    "{{productUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "accounts",
+                    "99"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"alias\": \"nuevo.alias.actualizado\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. product-service - Movimientos",
+      "item": [
+        {
+          "name": "Depositar (201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{productUrl}}/api/accounts/1/deposit",
+              "host": [
+                "{{productUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "1",
+                "deposit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 1000,\n  \"description\": \"Sueldo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Extraer (201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{productUrl}}/api/accounts/1/withdraw",
+              "host": [
+                "{{productUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "1",
+                "withdraw"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 200,\n  \"description\": \"Cajero\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Extraer en descubierto de cuenta corriente (201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{productUrl}}/api/accounts/2/withdraw",
+              "host": [
+                "{{productUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "2",
+                "withdraw"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 500,\n  \"description\": \"Uso del descubierto\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "La cuenta corriente queda en -500: la regla de extraccion es polimorfica por tipo de cuenta."
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener historial (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{productUrl}}/api/accounts/1/transactions?page=0&size=10",
+              "host": [
+                "{{productUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "1",
+                "transactions"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener movimiento por id (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{productUrl}}/api/transactions/1",
+              "host": [
+                "{{productUrl}}"
+              ],
+              "path": [
+                "api",
+                "transactions",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Casos de error",
+          "item": [
+            {
+              "name": "Depositar monto invalido (400)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{productUrl}}/api/accounts/1/deposit",
+                  "host": [
+                    "{{productUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "accounts",
+                    "1",
+                    "deposit"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": -10,\n  \"description\": \"Negativo\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Depositar en cuenta inexistente (404)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{productUrl}}/api/accounts/99/deposit",
+                  "host": [
+                    "{{productUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "accounts",
+                    "99",
+                    "deposit"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": 100,\n  \"description\": \"Deposito\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Extraer sin fondos en caja de ahorro (422)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{productUrl}}/api/accounts/1/withdraw",
+                  "host": [
+                    "{{productUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "accounts",
+                    "1",
+                    "withdraw"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": 100000,\n  \"description\": \"Sin fondos\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener historial de cuenta inexistente (404)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{productUrl}}/api/accounts/99/transactions",
+                  "host": [
+                    "{{productUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "accounts",
+                    "99",
+                    "transactions"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener movimiento inexistente (404)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{productUrl}}/api/transactions/999",
+                  "host": [
+                    "{{productUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "transactions",
+                    "999"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. product-service - Transferencias",
+      "item": [
+        {
+          "name": "Transferir (201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{productUrl}}/api/transfers",
+              "host": [
+                "{{productUrl}}"
+              ],
+              "path": [
+                "api",
+                "transfers"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"originAccountId\": 1,\n  \"destinationAccountId\": 2,\n  \"amount\": 300,\n  \"description\": \"Transferencia\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Sin header Location (decision #3)."
+          },
+          "response": []
+        },
+        {
+          "name": "Casos de error",
+          "item": [
+            {
+              "name": "Transferir invalida (400)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{productUrl}}/api/transfers",
+                  "host": [
+                    "{{productUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "transfers"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"originAccountId\": 1,\n  \"destinationAccountId\": 2,\n  \"amount\": null,\n  \"description\": \"Sin monto\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Transferir a cuenta inexistente (404)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{productUrl}}/api/transfers",
+                  "host": [
+                    "{{productUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "transfers"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"originAccountId\": 1,\n  \"destinationAccountId\": 99,\n  \"amount\": 100,\n  \"description\": \"Destino inexistente\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Transferir a la misma cuenta (422)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{productUrl}}/api/transfers",
+                  "host": [
+                    "{{productUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "transfers"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"originAccountId\": 1,\n  \"destinationAccountId\": 1,\n  \"amount\": 100,\n  \"description\": \"Misma cuenta\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Transferir sin fondos (422)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{productUrl}}/api/transfers",
+                  "host": [
+                    "{{productUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "transfers"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"originAccountId\": 1,\n  \"destinationAccountId\": 2,\n  \"amount\": 100000,\n  \"description\": \"Sin fondos\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. customer-service - Cuentas del usuario (Feign)",
+      "item": [
+        {
+          "name": "Obtener cuentas del usuario (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{customerUrl}}/api/users/1/accounts",
+              "host": [
+                "{{customerUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "1",
+                "accounts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"customer-service busca el usuario y despues llama a product-service via Feign + Eureka.\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener cuentas de usuario sin cuentas (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{customerUrl}}/api/users/2/accounts",
+              "host": [
+                "{{customerUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "2",
+                "accounts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener cuentas de usuario inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{customerUrl}}/api/users/99/accounts",
+              "host": [
+                "{{customerUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "99",
+                "accounts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"404 sin llamar a product-service: primero lo propio.\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "6. product-service - Cierre de cuentas",
+      "item": [
+        {
+          "name": "Cerrar cuenta (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{productUrl}}/api/accounts/3",
+              "host": [
+                "{{productUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "3"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"Cierre logico (decision #2): la cuenta 3 tiene saldo cero.\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Casos de error",
+          "item": [
+            {
+              "name": "Cerrar cuenta con saldo (422)",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{productUrl}}/api/accounts/1",
+                  "host": [
+                    "{{productUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "accounts",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Depositar en cuenta cerrada (409)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{productUrl}}/api/accounts/3/deposit",
+                  "host": [
+                    "{{productUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "accounts",
+                    "3",
+                    "deposit"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"amount\": 100,\n  \"description\": \"Cuenta cerrada\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cerrar cuenta inexistente (404)",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{productUrl}}/api/accounts/99",
+                  "host": [
+                    "{{productUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "accounts",
+                    "99"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7. Falla parcial (manual)",
+      "item": [
+        {
+          "name": "Obtener cuentas con product-service apagado (503)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{customerUrl}}/api/users/1/accounts",
+              "host": [
+                "{{customerUrl}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "1",
+                "accounts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "\"Apagar product-service antes de ejecutarlo. FeignException -> AccountServiceUnavailableException -> 503 (decision #18).\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "Requiere apagar product-service. Excluirla al correr la coleccion con el Runner."
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const match = pm.info.requestName.match(/\\((\\d{3})\\)$/);",
+          "if (match) {",
+          "    pm.test(`Status ${match[1]}`, () => pm.response.to.have.status(Number(match[1])));",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "customerUrl",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "productUrl",
+      "value": "http://localhost:8082"
+    }
+  ]
+}
